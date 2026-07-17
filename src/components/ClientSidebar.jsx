@@ -1,9 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 
 const ClientSidebar = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(true);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const navLinks = [
     {
@@ -22,9 +29,8 @@ const ClientSidebar = () => {
     {
       section: 'Account',
       items: [
-        { to: '/chat', label: 'Messages', icon: 'bi-chat-dots', badge: 3, badgeVariant: 'pink' },
-        { to: '/profile', label: 'Profile', icon: 'bi-person' },
-        { to: '/client/settings', label: 'Settings', icon: 'bi-gear' },
+        { to: '/profile', label: 'Profile', icon: 'bi-person' }
+       
       ],
     },
   ];
@@ -42,8 +48,8 @@ const ClientSidebar = () => {
 
   return (
     <>
-      {/* Toggle button — visible when sidebar is closed */}
-      {!isOpen && (
+      {/* Toggle button — visible when sidebar is closed (Desktop only) */}
+      {!isOpen && !isMobile && (
         <button
           onClick={() => setIsOpen(true)}
           className="btn btn-light border shadow-sm d-flex align-items-center justify-content-center"
@@ -63,10 +69,11 @@ const ClientSidebar = () => {
         </button>
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar (Desktop only) */}
       <div
-        className="d-flex flex-column bg-white border-end"
+        className="flex-column bg-white border-end"
         style={{
+          display: isMobile ? 'none' : 'flex',
           width: isOpen ? '240px' : '0px',
           minHeight: '100vh',
           overflow: 'hidden',
@@ -180,6 +187,28 @@ const ClientSidebar = () => {
 
         </div>
       </div>
+
+      {/* Mobile Bottom Navigation */}
+      {isMobile && (
+        <div className="d-flex fixed-bottom bg-white border-top justify-content-around py-2 shadow-sm" style={{ zIndex: 1050 }}>
+        <NavLink to="/client-dashboard" className="text-decoration-none text-center d-flex flex-column align-items-center" style={({isActive}) => ({ color: isActive ? '#4f46e5' : '#6b7280' })}>
+          <i className="bi bi-layout-dashboard fs-5"></i>
+          <span style={{ fontSize: '10px' }}>Dashboard</span>
+        </NavLink>
+        <NavLink to="/my-projects" className="text-decoration-none text-center d-flex flex-column align-items-center" style={({isActive}) => ({ color: isActive ? '#4f46e5' : '#6b7280' })}>
+          <i className="bi bi-briefcase fs-5"></i>
+          <span style={{ fontSize: '10px' }}>Projects</span>
+        </NavLink>
+        <NavLink to="/post-project" className="text-decoration-none text-center d-flex flex-column align-items-center" style={({isActive}) => ({ color: isActive ? '#4f46e5' : '#6b7280' })}>
+          <i className="bi bi-plus-circle fs-5"></i>
+          <span style={{ fontSize: '10px' }}>Post</span>
+        </NavLink>
+        <NavLink to="/profile" className="text-decoration-none text-center d-flex flex-column align-items-center" style={({isActive}) => ({ color: isActive ? '#4f46e5' : '#6b7280' })}>
+          <i className="bi bi-person fs-5"></i>
+          <span style={{ fontSize: '10px' }}>Profile</span>
+        </NavLink>
+      </div>
+      )}
     </>
   );
 };

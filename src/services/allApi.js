@@ -138,10 +138,25 @@ export const getFreelancerReviewsApi = async(freelancerId)=>{
 }
 
 
-//close job Api
-export const closeJobApi = async (id) => {
+export const updateJobStatusApi = async (id, status) => {
     const header = {
         Authorization: `Token ${sessionStorage.getItem('token')}`
     }
-    return await commonApi(`${base_url}/close-job/${id}`, 'PATCH', null, header)
+    return await commonApi(`${base_url}/update-job-status/${id}`, 'PATCH', { status }, header)
+}
+
+//unlock chat Api
+export const unlockChatApi = async (bidId) => {
+    const header = {
+        Authorization: `Token ${sessionStorage.getItem('token')}`
+    }
+    return await commonApi(`${base_url}/unlock-chat/${bidId}`, 'PATCH', null, header)
+}
+
+//getMessage Api
+export const getMessagesApi = async (bidId) => {
+    const header = {
+        Authorization: `Token ${sessionStorage.getItem('token')}`
+    }
+    return await commonApi(`${base_url}/get-messages/${bidId}`, 'GET', null, header)
 }

@@ -23,35 +23,34 @@ function SignIn(){
      })
   }
 
-  const handleSignin=async()=>{
-    try{
-     const {email,password} = user
-     if(!email || !password){
-      return toast.warning("Enter valid inputs")
-     }
-     const response = await signInApi(user)
-     console.log(response)
-     if(response.status===200){
-        const {token,role,user} = response.data
-        sessionStorage.setItem("token",token)
-        sessionStorage.setItem("name",user)
-        sessionStorage.setItem("role",role)
-        toast.success("Login successfull")
-        setUser({email:"",password:""})
+  const handleSignin = async () => {
+    try {
+        const { email, password } = user
+        if (!email || !password) {
+            return toast.warning("Enter valid inputs")
+        }
+        const response = await signInApi(user)
+        console.log(response)
+        if (response.status === 200) {
+            const { token, role, user: loggedInUser, userId } = response.data
+            sessionStorage.setItem("token", token)
+            sessionStorage.setItem("name", loggedInUser)
+            sessionStorage.setItem("role", role)
+            sessionStorage.setItem("userId", userId) 
+            toast.success("Login successful")
+            setUser({ email: "", password: "" })
 
-        if(role === 'client'){
-          navigate('/client-dashboard')
+            if (role === 'client') {
+                navigate('/client-dashboard')
+            } else if (role === 'freelancer') {
+                navigate('/freelancer-dashboard')
+            }
         }
-        else if(role === 'freelancer'){
-          navigate('/freelancer-dashboard')
-        }
-     }
+    } catch (err) {
+        console.log(err)
+        toast.error("Login failed")
     }
-    catch(err){
-      console.log(err)
-      toast.error("Login failed")
-    }
-  }
+}
 
   const handleGoogleLogin=async(credential)=>{
     const decode_value = jwtDecode(credential?.credential)
@@ -63,6 +62,7 @@ function SignIn(){
       sessionStorage.setItem("name", response?.data.user)
       sessionStorage.setItem("avatar", response?.data.avatar)
       sessionStorage.setItem("role", response?.data.role)
+      sessionStorage.setItem("userId", response?.data.userId)  
       if(response?.data.isNewUser){
         navigate('/select-role')
       } else {

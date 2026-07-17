@@ -56,10 +56,10 @@ const PostProject = () => {
   return (
     <div className="d-flex" style={{ minHeight: '100vh', backgroundColor: '#f8f7ff' }}>
       <ClientSidebar />
-      <div className="flex-grow-1 overflow-auto">
-        <div className="container py-5" style={{ maxWidth: '800px' }}>
+      <div className="flex-grow-1 overflow-auto pb-5 pb-md-0">
+        <div className="container py-4 py-md-5 px-3" style={{ maxWidth: '800px' }}>
       <div className="card shadow-sm border-0 rounded-4">
-        <div className="card-body p-4 p-md-5">
+        <div className="card-body p-3 p-md-5">
           <div className="text-center mb-5">
             <h2 className="fw-bold mb-2">Post a New Project</h2>
             <p className="text-muted">Fill out the details below to attract the best talent.</p>
@@ -72,7 +72,7 @@ const PostProject = () => {
               <label className="form-label fw-bold">Project Title</label>
               <input
                 type="text"
-                className="form-control form-control-lg bg-light border-0"
+                className="form-control bg-light border-0"
                 placeholder="e.g. Build a React Dashboard"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -97,7 +97,7 @@ const PostProject = () => {
                   <span className="input-group-text bg-light border-0 border-end-0 fw-bold">$</span>
                   <input
                     type="number"
-                    className="form-control form-control-lg bg-light border-0 border-start-0 ps-0"
+                    className="form-control bg-light border-0 border-start-0 ps-0"
                     placeholder="e.g. 500"
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
@@ -110,7 +110,7 @@ const PostProject = () => {
                   <span className="input-group-text bg-light border-0 border-end-0 fw-bold">$</span>
                   <input
                     type="number"
-                    className="form-control form-control-lg bg-light border-0 border-start-0 ps-0"
+                    className="form-control bg-light border-0 border-start-0 ps-0"
                     placeholder="e.g. 1000"
                     value={budgetMax}
                     onChange={(e) => setBudgetMax(e.target.value)}
@@ -120,7 +120,7 @@ const PostProject = () => {
               <div className="col-md-6">
                 <label className="form-label fw-bold">Project Timeline</label>
                 <select
-                  className="form-select form-select-lg bg-light border-0"
+                  className="form-select bg-light border-0"
                   value={timeline}
                   onChange={(e) => setTimeline(e.target.value)}
                 >
@@ -134,7 +134,7 @@ const PostProject = () => {
               <div className="col-md-6">
                 <label className="form-label fw-bold">Project Type</label>
                 <select
-                  className="form-select form-select-lg bg-light border-0"
+                  className="form-select bg-light border-0"
                   value={projectType}
                   onChange={(e) => setProjectType(e.target.value)}
                 >
@@ -148,7 +148,7 @@ const PostProject = () => {
               <label className="form-label fw-bold">Skills Required</label>
               <input
                 type="text"
-                className="form-control form-control-lg bg-light border-0 mb-3"
+                className="form-control bg-light border-0 mb-3"
                 placeholder="Press enter to add tags (e.g. React, Node.js)"
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
@@ -171,7 +171,7 @@ const PostProject = () => {
             <div className="d-grid mt-5">
               <button
                 type="button"
-                className="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm"
+                className="btn btn-primary rounded-pill fw-bold shadow-sm py-2"
                 onClick={handleSubmit}
                 disabled={loading}
               >

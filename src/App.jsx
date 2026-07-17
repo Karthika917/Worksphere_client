@@ -45,7 +45,7 @@ function App() {
       </Route>
 
       {/* shared */}
-       <Route path='/chat' element={<Chat/>}/>
+       {/* <Route path='/chat' element={<Chat/>}/> */}
        <Route path='/profile' element={<Profile/>}/>
        <Route path='/project-details/:id' element={<ProjectDetail/>}/>
        <Route path='/select-role' element={<SelectRole/>}/>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { getjobPostByIdApi } from '../../services/allApi'
+import Navbar from '../../components/Navbar'
 
 const ProjectDetail = () => {
   const { id } = useParams()
@@ -27,7 +28,9 @@ const ProjectDetail = () => {
   if (!job) return <p className="text-center py-5 text-muted">Project not found.</p>
 
   return (
-    <div className="container py-5">
+    <>
+      <Navbar />
+      <div className="container py-5">
       <div className="row g-4">
         {/* Main Content */}
         <div className="col-lg-8">
@@ -55,13 +58,7 @@ const ProjectDetail = () => {
             </div>
           </div>
 
-          <div className="card shadow-sm border-0">
-            <div className="card-body text-center py-5 text-muted">
-              <i className="bi bi-chat-dots fs-1 mb-3 d-block"></i>
-              <h5>Chat UI Section Placeholder</h5>
-              <p className="small">Project discussion will appear here. Note: Actual chat UI is in a separate component.</p>
-            </div>
-          </div>
+        
         </div>
 
         {/* Sidebar */}
@@ -82,7 +79,7 @@ const ProjectDetail = () => {
               >
                 Apply Now
               </button>
-              <button className="btn btn-outline-secondary w-100 rounded-pill py-2 fw-bold">Save Project</button>
+             
             </div>
           </div>
 
@@ -114,6 +111,7 @@ const ProjectDetail = () => {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

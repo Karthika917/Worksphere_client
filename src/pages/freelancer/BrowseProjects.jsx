@@ -31,7 +31,7 @@ const BrowseProjects = () => {
   return (
     <div className="d-flex" style={{ minHeight: '100vh', backgroundColor: '#f8f7ff' }}>
       <FreelancerSidebar />
-      <div className="flex-grow-1 overflow-auto">
+      <div className="flex-grow-1 overflow-auto pb-5 pb-md-0">
         <div className="container py-5">
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-4">
         <div>
@@ -63,7 +63,7 @@ const BrowseProjects = () => {
         <>
           <div className="row g-4">
             {filtered.map((job) => (
-              <div className="col-md-6 col-lg-4" key={job._id}>
+              <div className="col-12 col-md-6 col-lg-4" key={job._id}>
                 <div className="card shadow-sm border-0 h-100 rounded-4">
                   <div className="card-body p-4 d-flex flex-column">
                     <h5 className="fw-bold mb-2">{job.title}</h5>

@@ -3,8 +3,9 @@ import BidCard from '../../components/shared/BidCard';
 import ClientSidebar from '../../components/ClientSidebar';
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { getBidsApi, updateBidApi, addReviewApi, closeJobApi } from '../../services/allApi';
+import { getBidsApi, updateBidApi, addReviewApi, updateJobStatusApi, unlockChatApi } from '../../services/allApi';
 import { toast } from 'react-toastify';
+import Chat from '../shared/Chat';
 
 const ManageBids = () => {
 
@@ -17,6 +18,8 @@ const ManageBids = () => {
   const [rating, setRating] = useState(5)
   const [comment, setComment] = useState('')
   const [submittingReview, setSubmittingReview] = useState(false)
+
+  const [activeChatBid, setActiveChatBid] = useState(null)
 
   useEffect(() => {
     fetchBids()
@@ -65,9 +68,22 @@ const ManageBids = () => {
 
   }
 
+  const handleReply = async (bid) => {
+    if (!bid.chatUnlocked) {
+      try {
+        await unlockChatApi(bid._id)
+        setBids(prev => prev.map(b => b._id === bid._id ? { ...b, chatUnlocked: true } : b))
+        setActiveChatBid({ ...bid, chatUnlocked: true })
+      } catch (err) {
+        toast.error('Could not unlock chat')
+      }
+    } else {
+      setActiveChatBid(bid)
+    }
+  }
+
   const handleMarkComplete = async () => {
     try {
-
       setSubmittingReview(true)
       const acceptedBid = bids.find(b => b.status === 'accepted')
       if (!acceptedBid) return toast.error('No accepted bid found')
@@ -79,17 +95,27 @@ const ManageBids = () => {
         comment
       })
 
-
-      // close the job
-      await closeJobApi(id)
+      await updateJobStatusApi(id, 'completed') // ✅ completed not closed
 
       toast.success('Review submitted & project marked complete!')
       setShowReviewModal(false)
       setJob(prev => ({ ...prev, status: 'completed' }))
     } catch (err) {
-      toast.error(err?.message || 'Something went wrong');
+      toast.error(err?.message || 'Something went wrong')
     } finally {
       setSubmittingReview(false)
+    }
+  }
+
+  const handleCloseProject = async () => {
+    const confirm = window.confirm("Are you sure you want to close this project?")
+    if (!confirm) return
+    try {
+      await updateJobStatusApi(id, 'closed')
+      toast.success('Project closed')
+      setJob(prev => ({ ...prev, status: 'closed' }))
+    } catch (err) {
+      toast.error('Something went wrong')
     }
   }
 
@@ -97,7 +123,7 @@ const ManageBids = () => {
   return (
     <div className="d-flex" style={{ minHeight: '100vh', backgroundColor: '#f8f7ff' }}>
       <ClientSidebar />
-      <div className="flex-grow-1 overflow-auto">
+      <div className="flex-grow-1 overflow-auto pb-5 pb-md-0">
         <div className="container py-5">
           <div className="mb-4">
             <h2 className="fw-bold mb-1">Manage Bids</h2>
@@ -124,6 +150,7 @@ const ManageBids = () => {
                     bid={bid}
                     onAccept={handleAccept}
                     onReject={handleReject}
+                    onReply={handleReply}
                   />
                 ))
               )}
@@ -157,7 +184,14 @@ const ManageBids = () => {
                       Mark Complete & Review
                     </button>
                   )}
-                  <button className="btn btn-outline-danger w-100 rounded-pill fw-bold">Close Project</button>
+                  {job?.status !== 'completed' && job?.status !== 'closed' && (
+                    <button
+                      className="btn btn-outline-danger w-100 rounded-pill fw-bold"
+                      onClick={handleCloseProject}
+                    >
+                      Close Project
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -209,6 +243,12 @@ const ManageBids = () => {
             </div>
           </div>
         </div>
+      )}
+      {activeChatBid && (
+        <Chat
+          bid={activeChatBid}
+          onClose={() => setActiveChatBid(null)}
+        />
       )}
     </div>
   );

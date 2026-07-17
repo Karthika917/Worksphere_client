@@ -62,15 +62,15 @@ const PlaceBid = () => {
   return (
     <div className="d-flex" style={{ minHeight: '100vh', backgroundColor: '#f8f7ff' }}>
       <FreelancerSidebar />
-      <div className="flex-grow-1 overflow-auto">
-         <div className="container py-5" style={{ maxWidth: '800px' }}>
+      <div className="flex-grow-1 overflow-auto pb-5 pb-md-0">
+         <div className="container py-4 py-md-5 px-3" style={{ maxWidth: '800px' }}>
       <div className="mb-4 text-center">
         <h2 className="fw-bold mb-2">Submit a Proposal</h2>
         <p className="text-muted">You are bidding on: <span className="fw-bold text-dark">{job.title}</span></p>
       </div>
 
       <div className="card shadow-sm border-0 mb-4 rounded-4" style={{ backgroundColor: '#f8faff' }}>
-        <div className="card-body p-4 d-flex justify-content-between align-items-center border border-primary border-opacity-25 rounded-4">
+        <div className="card-body p-3 p-md-4 d-flex justify-content-between align-items-center border border-primary border-opacity-25 rounded-4 flex-wrap gap-2">
           <div>
             <h6 className="fw-bold mb-1">Client's Budget Range</h6>
             <p className="text-muted small mb-0">{job.projectType === 'hourly' ? 'Hourly Rate Project' : 'Fixed Price Project'}</p>
@@ -82,16 +82,16 @@ const PlaceBid = () => {
       </div>
 
       <div className="card shadow-sm border-0 rounded-4">
-        <div className="card-body p-4 p-md-5">
+        <div className="card-body p-3 p-md-5">
           <form>
             <div className="mb-5 border-bottom pb-4">
               <h5 className="fw-bold mb-3">Terms</h5>
               <label className="form-label fw-bold">Your Proposed Bid ($)</label>
-              <div className="input-group mb-2" style={{ maxWidth: '300px' }}>
+              <div className="input-group mb-2 w-100" style={{ maxWidth: '300px' }}>
                 <span className="input-group-text bg-light border-0 fw-bold">$</span>
                 <input
                   type="number"
-                  className="form-control form-control-lg bg-light border-0"
+                  className="form-control bg-light border-0"
                   placeholder="e.g. 4000"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
@@ -123,7 +123,7 @@ const PlaceBid = () => {
             <div className="d-grid mt-5">
               <button
                 type="button"
-                className="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm"
+                className="btn btn-primary rounded-pill fw-bold shadow-sm py-2"
                 onClick={handleSubmit}
                 disabled={submitting}
               >
