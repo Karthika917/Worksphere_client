@@ -26,7 +26,7 @@ const Chat = ({ bid, onClose }) => {
     if (!bid) return
 
     // create socket connection
-    socketRef.current = io('http://localhost:3001')
+    socketRef.current = io('https://worksphere-server-06ty.onrender.com')
 
     // join room after connection
     socketRef.current.on('connect', () => {
