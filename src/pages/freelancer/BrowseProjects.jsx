@@ -32,7 +32,7 @@ const BrowseProjects = () => {
     <div className="d-flex" style={{ minHeight: '100vh', backgroundColor: '#f8f7ff' }}>
       <FreelancerSidebar />
       <div className="flex-grow-1 overflow-auto pb-5 pb-md-0">
-        <div className="container py-5">
+        <div className="container-fluid px-4 px-lg-5 py-5">
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-4">
         <div>
           <h2 className="fw-bold mb-1">Find Work</h2>
@@ -58,31 +58,38 @@ const BrowseProjects = () => {
       {loading ? (
         <div className="text-center py-5"><div className="spinner-border text-primary" /></div>
       ) : filtered.length === 0 ? (
-        <p className="text-muted text-center py-5">No projects found.</p>
+        <div className="empty-state my-5">
+          <i className="bi bi-search empty-state-icon"></i>
+          <h4 className="fw-bold text-dark mb-2">No projects found</h4>
+          <p className="mb-0">Try adjusting your search criteria.</p>
+        </div>
       ) : (
         <>
           <div className="row g-4">
             {filtered.map((job) => (
               <div className="col-12 col-md-6 col-lg-4" key={job._id}>
-                <div className="card shadow-sm border-0 h-100 rounded-4">
+                <div className="card shadow-sm border-0 h-100 rounded-4 transition-hover">
                   <div className="card-body p-4 d-flex flex-column">
-                    <h5 className="fw-bold mb-2">{job.title}</h5>
-                    <p className="text-muted small mb-3">{job.description.slice(0, 100)}...</p>
-                    <div className="d-flex flex-wrap gap-2 mb-3">
+                    <div className="d-flex justify-content-between align-items-start mb-3 gap-2">
+                      <h5 className="fw-bold text-dark mb-0 lh-base">{job.title}</h5>
+                      <span className="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-2 rounded-pill flex-shrink-0">
+                        {formatBudget(job.budgetMin, job.budgetMax)}
+                      </span>
+                    </div>
+                    <p className="text-muted mb-4" style={{ fontSize: '0.95rem', lineHeight: '1.6' }}>
+                      {job.description.length > 100 ? job.description.slice(0, 100) + '...' : job.description}
+                    </p>
+                    <div className="d-flex flex-wrap gap-2 mb-4">
                       {job.skills.map((skill, i) => (
-                        <span key={i} className="badge bg-primary bg-opacity-10 text-primary">{skill}</span>
+                        <span key={i} className="badge bg-light text-secondary border px-3 py-1 fw-medium rounded-pill">{skill}</span>
                       ))}
                     </div>
-                    <div className="mt-auto">
-                      <div className="d-flex justify-content-between align-items-center mb-3">
-                        <span className="text-muted small">Budget:</span>
-                        <span className="fw-bold text-primary">{formatBudget(job.budgetMin, job.budgetMax)}</span>
-                      </div>
+                    <div className="mt-auto pt-3 border-top">
                       <button
-                        className="btn btn-outline-primary w-100 rounded-pill fw-bold"
+                        className="btn btn-primary w-100 rounded-pill fw-bold text-white shadow-sm py-2"
                         onClick={() => navigate(`/place-bid/${job._id}`)}
                       >
-                        View & Bid
+                        Bid Now
                       </button>
                     </div>
                   </div>

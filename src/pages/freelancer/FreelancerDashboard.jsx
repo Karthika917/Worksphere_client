@@ -56,32 +56,75 @@ const FreelancerDashboard = () => {
           </div>
 
           {/* Stats Cards */}
-          <div className="row g-4 mb-5">
-            <div className="col-12 col-md-4 col-lg-4">
-              <div className="card shadow-sm border-0 h-100 text-white colored-card" style={{ backgroundColor: '#6366f1' }}>
-                <div className="card-body p-4 d-flex flex-column justify-content-center position-relative overflow-hidden">
-                  <i className="bi bi-file-earmark-text-fill position-absolute opacity-25" style={{ fontSize: '100px', right: '-20px', bottom: '-20px' }}></i>
-                  <h5 className="card-title fw-normal opacity-75 mb-1 position-relative" style={{ color: 'black' }}>Applied Jobs</h5>
-                  <h2 className="display-5 fw-bold mb-0 position-relative" style={{ color: 'black' }}>{totalBids}</h2>
+          <div className="row g-4 mb-4">
+            <div className="col-12 col-md-4">
+              <div className="card shadow-sm border-0 rounded-4 h-100 bg-white">
+                <div className="card-body p-4">
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h6 className="text-muted fw-bold mb-0">Total Projects</h6>
+                    <div className="rounded-circle d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', backgroundColor: 'rgba(79, 70, 229, 0.1)' }}>
+                      <i className="bi bi-file-earmark-text-fill" style={{ color: '#4F46E5', fontSize: '1.2rem' }}></i>
+                    </div>
+                  </div>
+                  <h2 className="fw-bold mb-2 text-dark">{totalBids}</h2>
+                  <small className="text-success fw-bold"><i className="bi bi-arrow-up-short fs-6"></i> 5 new this week</small>
                 </div>
               </div>
             </div>
-            <div className="col-12 col-md-4 col-lg-4">
-              <div className="card shadow-sm border-0 h-100 text-white colored-card" style={{ backgroundColor: '#10b981' }}>
-                <div className="card-body p-4 d-flex flex-column justify-content-center position-relative overflow-hidden">
-                  <i className="bi bi-award-fill position-absolute opacity-25" style={{ fontSize: '100px', right: '-20px', bottom: '-20px' }}></i>
-                  <h5 className="card-title fw-normal opacity-75 mb-1 position-relative" style={{ color: 'black' }}>Accepted Bids</h5>
-                  <h2 className="display-5 fw-bold mb-0 position-relative" style={{ color: 'black' }}>{acceptedBids}</h2>
+            <div className="col-12 col-md-4">
+              <div className="card shadow-sm border-0 rounded-4 h-100 bg-white">
+                <div className="card-body p-4">
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h6 className="text-muted fw-bold mb-0">Active Bids</h6>
+                    <div className="rounded-circle d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', backgroundColor: 'rgba(16, 185, 129, 0.1)' }}>
+                      <i className="bi bi-award-fill" style={{ color: '#10b981', fontSize: '1.2rem' }}></i>
+                    </div>
+                  </div>
+                  <h2 className="fw-bold mb-2 text-dark">{acceptedBids}</h2>
+                  <small className="text-success fw-bold"><i className="bi bi-arrow-up-short fs-6"></i> 2 recently accepted</small>
                 </div>
               </div>
             </div>
-            <div className="col-12 col-md-4 col-lg-4">
-              <div className="card shadow-sm border-0 h-100 text-white colored-card" style={{ backgroundColor: '#0f172a' }}>
-                <div className="card-body p-4 d-flex flex-column justify-content-center position-relative overflow-hidden">
-                  <i className="bi bi-wallet2 position-absolute opacity-25" style={{ fontSize: '100px', right: '-20px', bottom: '-20px' }}></i>
-                  <h5 className="card-title fw-normal opacity-75 mb-1 position-relative" style={{ color: 'black' }}>Total Earnings</h5>
-                  <h2 className="display-5 fw-bold mb-0 position-relative" style={{ color: 'black' }}>${totalEarnings}</h2>
+            <div className="col-12 col-md-4">
+              <div className="card shadow-sm border-0 rounded-4 h-100 bg-white">
+                <div className="card-body p-4">
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h6 className="text-muted fw-bold mb-0">Earnings</h6>
+                    <div className="rounded-circle d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', backgroundColor: 'rgba(14, 165, 233, 0.1)' }}>
+                      <i className="bi bi-wallet2" style={{ color: '#0ea5e9', fontSize: '1.2rem' }}></i>
+                    </div>
+                  </div>
+                  <h2 className="fw-bold mb-2 text-dark">${totalEarnings}</h2>
+                  <small className="text-success fw-bold"><i className="bi bi-arrow-up-short fs-6"></i> +15% this month</small>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Chart Mockup */}
+          <div className="card shadow-sm border-0 rounded-4 mb-5">
+            <div className="card-header bg-white border-0 pt-4 px-4 pb-0">
+              <h5 className="fw-bold mb-0">Earnings Overview</h5>
+            </div>
+            <div className="card-body p-4">
+              <div className="d-flex align-items-end" style={{ height: '200px', gap: '12px' }}>
+                {[20, 30, 45, 80, 50, 95, 60, 40, 70, 85, 55, 75].map((h, i) => (
+                  <div key={i} className="flex-grow-1 rounded-top" style={{ height: `${h}%`, backgroundColor: i === 5 ? '#10b981' : '#e0e7ff', transition: 'height 0.3s' }}></div>
+                ))}
+              </div>
+              <div className="d-flex justify-content-between mt-3 text-muted small fw-bold">
+                <span className="d-none d-sm-block">Jan</span>
+                <span>Feb</span>
+                <span className="d-none d-sm-block">Mar</span>
+                <span>Apr</span>
+                <span className="d-none d-sm-block">May</span>
+                <span>Jun</span>
+                <span className="d-none d-sm-block">Jul</span>
+                <span>Aug</span>
+                <span className="d-none d-sm-block">Sep</span>
+                <span>Oct</span>
+                <span className="d-none d-sm-block">Nov</span>
+                <span>Dec</span>
               </div>
             </div>
           </div>

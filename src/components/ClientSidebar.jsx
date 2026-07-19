@@ -85,8 +85,8 @@ const ClientSidebar = () => {
         <div style={{ width: '240px', padding: '16px 12px', display: 'flex', flexDirection: 'column', height: '100%' }}>
 
           {/* Header: brand + close toggle */}
-          <div className="d-flex align-items-center justify-content-between mb-2 px-1">
-           
+          <div className="d-flex align-items-center justify-content-between mb-4 px-1">
+            <span className="fw-bolder" style={{ color: '#1e1b4b', fontSize: '1.2rem' }}>WorkSphere</span>
             <button
               onClick={() => setIsOpen(false)}
               className="btn btn-sm p-0 d-flex align-items-center justify-content-center border-0"
@@ -97,12 +97,28 @@ const ClientSidebar = () => {
             </button>
           </div>
 
+          {/* User Info (Top) */}
+          <div className="d-flex align-items-center gap-2 p-2 mb-3 rounded-3" style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}>
+            <div
+              className="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold flex-shrink-0"
+              style={{ width: '36px', height: '36px', backgroundColor: '#4F46E5', fontSize: '13px' }}
+            >
+              {(sessionStorage.getItem('name') || 'Client').substring(0, 2).toUpperCase()}
+            </div>
+            <div className="text-truncate">
+              <p className="mb-0 fw-bold text-dark text-truncate" style={{ fontSize: '14px' }}>
+                {sessionStorage.getItem('name') || 'Client'}
+              </p>
+              <p className="mb-0 text-muted" style={{ fontSize: '11px' }}>Client Account</p>
+            </div>
+          </div>
+
           {/* Post a Project CTA */}
           <button
             onClick={() => navigate('/post-project')}
-            className="btn w-100 fw-semibold d-flex align-items-center justify-content-center gap-2 mt-1 mb-2"
+            className="btn w-100 fw-semibold d-flex align-items-center justify-content-center gap-2 mb-3"
             style={{
-              backgroundColor: '#4f46e5',
+              backgroundColor: '#4F46E5',
               color: '#fff',
               borderRadius: '8px',
               padding: '10px',
@@ -114,20 +130,18 @@ const ClientSidebar = () => {
             Post a Project
           </button>
 
-          <hr className="my-2" />
-
           {/* Nav sections */}
+          <div className="flex-grow-1">
           {navLinks.map(({ section, items }) => (
-            <div key={section}>
+            <div key={section} className="mb-3">
               <p
                 className="mb-1 text-uppercase"
                 style={{
                   fontSize: '10px',
-                  fontWeight: '600',
-                  color: '#a5b4fc',
+                  fontWeight: '700',
+                  color: '#9CA3AF',
                   letterSpacing: '0.08em',
-                  padding: '10px 10px 4px',
-                  whiteSpace: 'nowrap',
+                  padding: '4px 10px',
                 }}
               >
                 {section}
@@ -136,21 +150,21 @@ const ClientSidebar = () => {
                 <NavLink
                   key={to}
                   to={to}
-                  className="d-flex align-items-center gap-2 text-decoration-none rounded-2 mb-1"
+                  className="d-flex align-items-center gap-2 text-decoration-none rounded-3 mb-1 transition-hover"
                   style={({ isActive }) => ({
                     padding: '9px 10px',
                     fontSize: '14px',
-                    color: isActive ? '#4f46e5' : '#6b7280',
+                    color: isActive ? '#4F46E5' : '#4B5563',
                     whiteSpace: 'nowrap',
                     ...(isActive ? activeLinkStyle : {}),
                   })}
                 >
                   <i className={`bi ${icon}`} style={{ fontSize: '17px', flexShrink: 0 }}></i>
-                  <span>{label}</span>
+                  <span className="fw-medium">{label}</span>
                   {badge !== undefined && (
                     <span
                       className="ms-auto rounded-pill px-2"
-                      style={{ fontSize: '11px', fontWeight: '500', ...badgeStyle(badgeVariant) }}
+                      style={{ fontSize: '11px', fontWeight: '600', ...badgeStyle(badgeVariant) }}
                     >
                       {badge}
                     </span>
@@ -159,30 +173,6 @@ const ClientSidebar = () => {
               ))}
             </div>
           ))}
-
-          {/* Bottom user card */}
-          <div className="mt-auto">
-            <hr className="mb-2" />
-            <div
-              className="d-flex align-items-center gap-2 p-2 rounded-2"
-              style={{ border: '1px solid #ede9fe', backgroundColor: '#faf9ff' }}
-            >
-              <div
-                className="d-flex align-items-center justify-content-center rounded-circle text-white fw-semibold flex-shrink-0"
-                style={{
-                  width: '32px',
-                  height: '32px',
-                  backgroundColor: '#4f46e5',
-                  fontSize: '12px',
-                }}
-              >
-                JD
-              </div>
-              <div>
-                <p className="mb-0 fw-semibold" style={{ fontSize: '13px', color: '#1e1b4b' }}>John Doe</p>
-                <p className="mb-0" style={{ fontSize: '11px', color: '#a5b4fc' }}>Client</p>
-              </div>
-            </div>
           </div>
 
         </div>

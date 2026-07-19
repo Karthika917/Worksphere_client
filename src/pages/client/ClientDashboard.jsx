@@ -52,39 +52,83 @@ const ClientDashboard = () => {
             </Link>
           </div>
 
+      
           {/* Summary Cards */}
-          <div className="row g-4 mb-5">
-            <div className="col-12 col-md-4 col-lg-4">
-              <div className="card shadow-sm border-0 h-100 text-white" style={{ backgroundColor: '#4f46e5' }}>
-                <div className="card-body p-4 d-flex flex-column justify-content-center position-relative overflow-hidden">
-                  <i className="bi bi-briefcase-fill position-absolute opacity-25" style={{ fontSize: '100px', right: '-20px', bottom: '-20px' }}></i>
-                  <h5 className="card-title fw-normal opacity-75 mb-1 position-relative" style={{ color: 'black' }}>Total Projects</h5>
-                  <h2 className="display-5 fw-bold mb-0 position-relative" style={{ color: 'black' }}>{totalProjects}</h2>
+          <div className="row g-4 mb-4">
+            <div className="col-12 col-sm-6 col-lg-4">
+              <div className="card shadow-sm border-0 rounded-4 h-100 bg-white">
+                <div className="card-body p-4">
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h6 className="text-muted fw-bold mb-0">Total Projects</h6>
+                    <div className="rounded-circle d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', backgroundColor: 'rgba(79, 70, 229, 0.1)' }}>
+                      <i className="bi bi-briefcase-fill" style={{ color: '#4F46E5', fontSize: '1.2rem' }}></i>
+                    </div>
+                  </div>
+                  <h2 className="fw-bold mb-2 text-dark">{totalProjects}</h2>
+                  <small className="text-success fw-bold"><i className="bi bi-arrow-up-short fs-6"></i> 12% from last month</small>
                 </div>
               </div>
             </div>
-            <div className="col-12 col-md-4 col-lg-4">
-              <div className="card shadow-sm border-0 h-100 text-white" style={{ backgroundColor: '#10b981' }}>
-                <div className="card-body p-4 d-flex flex-column justify-content-center position-relative overflow-hidden">
-                  <i className="bi bi-play-circle-fill position-absolute opacity-25" style={{ fontSize: '100px', right: '-20px', bottom: '-20px' }}></i>
-                  <h5 className="card-title fw-normal opacity-75 mb-1 position-relative" style={{ color: 'black' }}>Active Projects</h5>
-                  <h2 className="display-5 fw-bold mb-0 position-relative" style={{ color: 'black' }}>{activeProjects}</h2>
+            <div className="col-12 col-sm-6 col-lg-4">
+              <div className="card shadow-sm border-0 rounded-4 h-100 bg-white">
+                <div className="card-body p-4">
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h6 className="text-muted fw-bold mb-0">Active Projects</h6>
+                    <div className="rounded-circle d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', backgroundColor: 'rgba(16, 185, 129, 0.1)' }}>
+                      <i className="bi bi-play-circle-fill" style={{ color: '#10b981', fontSize: '1.2rem' }}></i>
+                    </div>
+                  </div>
+                  <h2 className="fw-bold mb-2 text-dark">{activeProjects}</h2>
+                  <small className="text-success fw-bold"><i className="bi bi-arrow-up-short fs-6"></i> 8% from last month</small>
                 </div>
               </div>
             </div>
-            <div className="col-12 col-md-4 col-lg-4">
-              <div className="card shadow-sm border-0 h-100 text-white" style={{ backgroundColor: '#0ea5e9' }}>
-                <div className="card-body p-4 d-flex flex-column justify-content-center position-relative overflow-hidden">
-                  <i className="bi bi-check-circle-fill position-absolute opacity-25" style={{ fontSize: '100px', right: '-20px', bottom: '-20px' }}></i>
-                  <h5 className="card-title fw-normal opacity-75 mb-1 position-relative" style={{ color: 'black' }}>Completed Projects</h5>
-                  <h2 className="display-5 fw-bold mb-0 position-relative" style={{ color: 'black' }}>{completedProjects}</h2>
+            <div className="col-12 col-sm-6 col-lg-4">
+              <div className="card shadow-sm border-0 rounded-4 h-100 bg-white">
+                <div className="card-body p-4">
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h6 className="text-muted fw-bold mb-0">Completed Projects</h6>
+                    <div className="rounded-circle d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', backgroundColor: 'rgba(14, 165, 233, 0.1)' }}>
+                      <i className="bi bi-check-circle-fill" style={{ color: '#0ea5e9', fontSize: '1.2rem' }}></i>
+                    </div>
+                  </div>
+                  <h2 className="fw-bold mb-2 text-dark">{completedProjects}</h2>
+                  <small className="text-muted fw-bold"><i className="bi bi-dash-short fs-6"></i> Same as last month</small>
                 </div>
               </div>
             </div>
           </div>
 
+          {/* Chart Mockup */}
+          <div className="card shadow-sm border-0 rounded-4 mb-5">
+            <div className="card-header bg-white border-0 pt-4 px-4 pb-0">
+              <h5 className="fw-bold mb-0">Project Analytics</h5>
+            </div>
+            <div className="card-body p-4">
+              <div className="d-flex align-items-end" style={{ height: '200px', gap: '12px' }}>
+                {[30, 45, 20, 60, 40, 80, 50, 75, 35, 90, 65, 55].map((h, i) => (
+                  <div key={i} className="flex-grow-1 rounded-top" style={{ height: `${h}%`, backgroundColor: i === 9 ? '#4F46E5' : '#e0e7ff', transition: 'height 0.3s' }}></div>
+                ))}
+              </div>
+              <div className="d-flex justify-content-between mt-3 text-muted small fw-bold">
+                <span className="d-none d-sm-block">Jan</span>
+                <span>Feb</span>
+                <span className="d-none d-sm-block">Mar</span>
+                <span>Apr</span>
+                <span className="d-none d-sm-block">May</span>
+                <span>Jun</span>
+                <span className="d-none d-sm-block">Jul</span>
+                <span>Aug</span>
+                <span className="d-none d-sm-block">Sep</span>
+                <span>Oct</span>
+                <span className="d-none d-sm-block">Nov</span>
+                <span>Dec</span>
+              </div>
+            </div>
+          </div>
+
           {/* Recent Projects */}
-          <div className="card shadow-sm border-0">
+          <div className="card shadow-sm border-0 rounded-4 overflow-hidden">
             <div className="card-header bg-white p-4 border-bottom">
               <h5 className="fw-bold mb-0">Recent Projects</h5>
             </div>

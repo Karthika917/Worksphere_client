@@ -14,7 +14,7 @@ const LandingPage = () => {
           <Link className="navbar-brand fw-bold fs-4 text-primary" to="/">
             <i className="bi bi-globe-americas me-2"></i>WorkSphere
           </Link>
-          <button className="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <button className="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
           <div className="collapse navbar-collapse" id="navbarNav">
@@ -28,7 +28,7 @@ const LandingPage = () => {
               <li className="nav-item">
                 <a className="nav-link text-dark px-3" href="#projects">Browse Projects</a>
               </li>
-             
+
             </ul>
             <div className="d-flex gap-3">
               <button className="btn btn-link text-dark text-decoration-none fw-medium" onClick={()=>navigate('/signup')}>Log in</button>
@@ -39,23 +39,87 @@ const LandingPage = () => {
       </nav>
 
       {/* 2. HERO SECTION */}
-      <section className="py-5 bg-light" id="home">
-        <div className="container py-5 mt-4">
-          <div className="row align-items-center g-5">
-            <div className="col-lg-6 text-center text-lg-start">
-              <h1 className="display-4 fw-bold lh-sm mb-4 text-dark">
-                Hire Skilled Freelancers or <span className="text-primary">Get Hired Faster</span>
-              </h1>
-              <p className="lead text-secondary mb-4 fs-5">
-              A skill-based marketplace for building real projects with verified talent.
-              </p>
-              <div className="d-flex gap-3 justify-content-center justify-content-lg-start mt-4">
-                <button className="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-semibold shadow-sm">Get Started</button>
-                <button className="btn btn-outline-dark btn-lg px-5 py-3 rounded-pill fw-semibold">Browse Projects</button>
+      <section className="py-5" id="home" style={{ backgroundColor: '#f8fafc', fontFamily: "'Inter', 'Poppins', sans-serif" }}>
+        <div className="container" style={{ padding: '4rem 1rem', maxWidth: '1280px' }}>
+          <div className="row align-items-center g-4 g-md-5">
+            {/* Left Column */}
+            <div className="col-12 col-md-6 text-center text-md-start">
+              <div className="badge rounded-pill mb-3 px-2 px-md-3 py-1 py-md-2 d-inline-block" style={{ backgroundColor: 'rgba(79, 70, 229, 0.1)', color: '#4F46E5', fontWeight: '600', fontSize: 'clamp(0.6rem, 1.8vw, 0.9rem)' }}>
+                <span className="me-2 badge rounded-pill py-1 text-white" style={{ backgroundColor: '#4F46E5' }}>New</span> Real-time Collaboration
               </div>
-              
+              <h1 className="fw-bolder lh-sm mb-3" style={{ fontSize: 'clamp(1.4rem, 4vw, 3.5rem)', color: '#0f172a', letterSpacing: '-1px' }}>
+                Hire freelancers. Chat in real-time. <span style={{ color: '#4F46E5' }}>Get work done faster.</span>
+              </h1>
+              <p className="lead mb-4 mb-md-5" style={{ color: '#64748b', fontSize: 'clamp(0.95rem, 1.6vw, 1.25rem)', lineHeight: '1.6' }}>
+                A modern, skill-based marketplace for building real projects. Connect instantly, track milestones, and release secure payments all in one workspace.
+              </p>
+              <div className="d-flex flex-column flex-sm-row gap-2 gap-md-3 justify-content-start">
+                <button className="btn px-3 px-md-4 py-2 py-md-3 rounded-3 fw-bold text-white shadow-sm" style={{ backgroundColor: '#4F46E5', border: 'none', fontSize: 'clamp(0.75rem, 1.6vw, 1.1rem)' }} onClick={() => navigate('/signup')}>
+                  Get Started
+                </button>
+                <button className="btn btn-light px-3 px-md-4 py-2 py-md-3 rounded-3 fw-bold text-dark border shadow-sm" style={{ fontSize: 'clamp(0.75rem, 1.6vw, 1.1rem)' }}>
+                  <i className="bi bi-play-circle me-2"></i>View Demo
+                </button>
+              </div>
             </div>
-           
+
+            {/* Right Column: UI Mockup */}
+            <div className="col-12 col-md-6 mt-4 mt-md-0">
+              <div className="position-relative shadow-lg rounded-4 overflow-hidden" style={{ border: '1px solid #e2e8f0', backgroundColor: '#ffffff' }}>
+                {/* Mockup Header */}
+                <div className="d-flex align-items-center px-2 px-md-3 py-2 border-bottom" style={{ backgroundColor: '#f8fafc' }}>
+                  <div className="d-none d-sm-flex gap-1 me-2 me-md-3">
+                    <div className="rounded-circle bg-danger" style={{ width: '10px', height: '10px' }}></div>
+                    <div className="rounded-circle bg-warning" style={{ width: '10px', height: '10px' }}></div>
+                    <div className="rounded-circle bg-success" style={{ width: '10px', height: '10px' }}></div>
+                  </div>
+                  <div className="bg-white border rounded px-2 px-md-3 py-1 text-muted flex-grow-1 text-center mx-1 mx-md-2 text-truncate" style={{ fontSize: 'clamp(0.55rem, 1.3vw, 0.8rem)' }}>
+                    <i className="bi bi-lock-fill me-1 d-none d-md-inline"></i> worksphere.com/dashboard
+                  </div>
+                </div>
+                {/* Mockup Body: Dashboard & Chat */}
+                <div className="d-flex" style={{ height: 'clamp(220px, 40vw, 400px)' }}>
+                  {/* Sidebar */}
+                  <div className="d-none d-md-flex border-end flex-column p-3" style={{ width: '80px', backgroundColor: '#f8fafc' }}>
+                    <div className="rounded mb-4 mx-auto" style={{ width: '32px', height: '32px', backgroundColor: 'rgba(79, 70, 229, 0.2)' }}></div>
+                    <div className="d-flex flex-column gap-3 align-items-center" style={{ color: '#94a3b8' }}>
+                      <i className="bi bi-grid-fill fs-5"></i>
+                      <i className="bi bi-chat-dots-fill fs-5" style={{ color: '#4F46E5' }}></i>
+                      <i className="bi bi-wallet2 fs-5"></i>
+                      <i className="bi bi-gear-fill fs-5 mt-auto"></i>
+                    </div>
+                  </div>
+                  {/* Main Chat Area */}
+                  <div className="flex-grow-1 d-flex flex-column bg-white" style={{ minWidth: 0 }}>
+                    <div className="p-2 p-md-3 border-bottom d-flex justify-content-between align-items-center">
+                      <div className="d-flex align-items-center gap-2">
+                        <div className="rounded-circle text-white d-flex align-items-center justify-content-center flex-shrink-0" style={{ width: '24px', height: '24px', backgroundColor: '#4F46E5', fontSize: '0.7rem' }}>E</div>
+                        <span className="fw-bold text-dark text-truncate" style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.9rem)' }}>Elena Frontend Dev</span>
+                      </div>
+                      <span className="badge bg-success bg-opacity-10 text-success rounded-pill px-2 border border-success border-opacity-25 d-none d-sm-inline-block" style={{ fontSize: 'clamp(0.55rem, 1.2vw, 0.75rem)' }}>Online</span>
+                    </div>
+                    <div className="flex-grow-1 p-2 p-md-3 d-flex flex-column gap-2 gap-md-3" style={{ backgroundColor: '#f9fafb', overflow: 'hidden' }}>
+                      <div className="align-self-end text-white p-2 px-3 rounded-3 shadow-sm" style={{ maxWidth: '85%', fontSize: 'clamp(0.55rem, 1.4vw, 0.85rem)', backgroundColor: '#4F46E5', borderRadius: '12px 12px 0 12px' }}>
+                        Hi Elena, the new API integration is ready for testing!
+                      </div>
+                      <div className="align-self-start bg-white text-dark border p-2 px-3 rounded-3 shadow-sm" style={{ maxWidth: '85%', fontSize: 'clamp(0.55rem, 1.4vw, 0.85rem)', borderRadius: '12px 12px 12px 0' }}>
+                        Awesome, checking it out now. The response times look incredibly fast. Great job! 🚀
+                      </div>
+                      <div className="align-self-end text-white p-2 px-3 rounded-3 shadow-sm" style={{ maxWidth: '85%', fontSize: 'clamp(0.7rem, 1.4vw, 0.85rem)', backgroundColor: '#4F46E5', borderRadius: '12px 12px 0 12px' }}>
+                        Thanks! Let me know if you need any changes.
+                      </div>
+                    </div>
+                    <div className="p-2 p-md-3 border-top bg-white">
+                      <div className="bg-light border rounded-pill px-2 px-md-3 py-1 py-md-2 d-flex align-items-center">
+                        <span className="text-muted flex-grow-1 text-truncate" style={{ fontSize: 'clamp(0.55rem, 1.3vw, 0.85rem)' }}>Type a message...</span>
+                        <i className="bi bi-send-fill text-muted flex-shrink-0"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -64,7 +128,7 @@ const LandingPage = () => {
       <section className="py-5 bg-white border-bottom">
         <div className="container py-4">
           <div className="row g-4 text-center justify-content-center">
-            <div className="col-12 col-md-4">
+            <div className="col-6 col-md-4">
               <div className="card h-100 border-0 bg-transparent">
                 <div className="card-body">
                   <h2 className="display-6 fw-bold text-dark mb-2">1000+</h2>
@@ -72,7 +136,7 @@ const LandingPage = () => {
                 </div>
               </div>
             </div>
-            <div className="col-12 col-md-4">
+            <div className="col-6 col-md-4">
               <div className="card h-100 border-0 bg-transparent">
                 <div className="card-body">
                   <h2 className="display-6 fw-bold text-dark mb-2">500+</h2>
@@ -99,8 +163,8 @@ const LandingPage = () => {
             <h2 className="fw-bold mb-3">How WorkSphere Works</h2>
             <p className="text-muted fs-5">Get your project done in three simple steps.</p>
           </div>
-          <div className="row g-4">
-            <div className="col-md-4">
+          <div className="row g-4 justify-content-center">
+            <div className="col-sm-6 col-lg-4">
               <div className="card h-100 border-0 shadow-sm rounded-4 text-center p-4 p-lg-5 transition-hover">
                 <div className="card-body">
                   <div className="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style={{width: '80px', height: '80px'}}>
@@ -111,7 +175,7 @@ const LandingPage = () => {
                 </div>
               </div>
             </div>
-            <div className="col-md-4">
+            <div className="col-sm-6 col-lg-4">
               <div className="card h-100 border-0 shadow-sm rounded-4 text-center p-4 p-lg-5 transition-hover">
                 <div className="card-body">
                   <div className="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style={{width: '80px', height: '80px'}}>
@@ -122,7 +186,7 @@ const LandingPage = () => {
                 </div>
               </div>
             </div>
-            <div className="col-md-4">
+            <div className="col-sm-6 col-lg-4">
               <div className="card h-100 border-0 shadow-sm rounded-4 text-center p-4 p-lg-5 transition-hover">
                 <div className="card-body">
                   <div className="bg-warning bg-opacity-10 text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style={{width: '80px', height: '80px'}}>
@@ -183,8 +247,8 @@ const LandingPage = () => {
       <section className="py-5 bg-light border-top border-bottom" id="projects">
         <div className="container py-5">
           <h2 className="fw-bold mb-4 text-dark">Featured Opportunities</h2>
-          <div className="row g-4">
-            <div className="col-md-4">
+          <div className="row g-4 justify-content-center">
+            <div className="col-sm-6 col-lg-4">
               <div className="card h-100 border-0 shadow-sm rounded-3 p-4">
                 <h5 className="fw-bold text-dark mb-2">Senior React Native Developer for MVP App</h5>
                 <div className="d-flex align-items-center gap-3 mb-3">
@@ -198,8 +262,8 @@ const LandingPage = () => {
                 <button className="btn btn-outline-secondary fw-medium px-4 py-2 w-100 rounded-3 mt-auto">View Details</button>
               </div>
             </div>
-            
-            <div className="col-md-4">
+
+            <div className="col-sm-6 col-lg-4">
               <div className="card h-100 border-0 shadow-sm rounded-3 p-4">
                 <h5 className="fw-bold text-dark mb-2">Technical Writer for API Docs</h5>
                 <div className="d-flex align-items-center gap-3 mb-3">
@@ -213,8 +277,8 @@ const LandingPage = () => {
                 <button className="btn btn-outline-secondary fw-medium px-4 py-2 w-100 rounded-3 mt-auto">View Details</button>
               </div>
             </div>
-            
-            <div className="col-md-4">
+
+            <div className="col-sm-6 col-lg-4">
               <div className="card h-100 border-0 shadow-sm rounded-3 p-4">
                 <h5 className="fw-bold text-dark mb-2">UI Designer for Web Dashboard</h5>
                 <div className="d-flex align-items-center gap-3 mb-3">
@@ -239,7 +303,7 @@ const LandingPage = () => {
             <h2 className="fw-bold mb-3">Loved by Clients & Freelancers</h2>
             <p className="text-muted fs-5">Don't just take our word for it. Read what our community says.</p>
           </div>
-          <div className="row g-4">
+          <div className="row g-4 justify-content-center">
             <div className="col-md-6 col-lg-4">
               <div className="card h-100 border shadow-sm rounded-4 p-4">
                 <div className="card-body">
@@ -284,7 +348,7 @@ const LandingPage = () => {
                 </div>
               </div>
             </div>
-            <div className="col-md-6 col-lg-4 d-none d-lg-block">
+            <div className="col-md-6 col-lg-4">
               <div className="card h-100 border shadow-sm rounded-4 p-4">
                 <div className="card-body">
                   <div className="d-flex gap-1 text-warning mb-3">

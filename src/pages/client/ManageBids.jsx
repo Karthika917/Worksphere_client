@@ -124,7 +124,7 @@ const ManageBids = () => {
     <div className="d-flex" style={{ minHeight: '100vh', backgroundColor: '#f8f7ff' }}>
       <ClientSidebar />
       <div className="flex-grow-1 overflow-auto pb-5 pb-md-0">
-        <div className="container py-5">
+        <div className="container-fluid px-4 px-lg-5 py-5">
           <div className="mb-4">
             <h2 className="fw-bold mb-1">Manage Bids</h2>
             <p className="text-muted">Project: <span className="fw-bold text-dark">{job?.title}</span></p>

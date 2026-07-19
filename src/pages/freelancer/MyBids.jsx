@@ -35,7 +35,7 @@ const MyBids = () => {
     <div className="d-flex" style={{ minHeight: '100vh', backgroundColor: '#f8f7ff' }}>
       <FreelancerSidebar />
       <div className="flex-grow-1 overflow-auto pb-5 pb-md-0">
-        <div className="container py-5">
+        <div className="container-fluid px-4 px-lg-5 py-5">
           <h2 className="fw-bold mb-4">My Submitted Proposals</h2>
 
           {bids.length === 0 ? (
